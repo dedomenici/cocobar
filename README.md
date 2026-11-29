@@ -93,7 +93,7 @@ But `config.js`, `songs.js`, the media and the demo video are public, and anyone
 * **Full screen, landscape:** open the site in Safari, tap **Share → Add to Home Screen**, then launch **Payphoneoke** from its home-screen icon.
   It runs with no Safari bars (iOS treats the manifest's `fullscreen` as `standalone`). The status bar stays hidden in landscape.
   The home-screen app has its **own storage**, so enter the password once more there and tick **REMEMBER THIS PAYPHONE**. Calibration offsets also need importing there.
-* Turn on Portrait Orientation Lock *off*, so the phone stays sideways, or use Guided Access. If the phone is held upright, the app shows a ROTATE PHONE screen.
+* Switch **Portrait Orientation Lock off** in Control Centre, otherwise the iPhone can't turn sideways. If the phone is held upright, the app shows a ROTATE PHONE screen.
 * Open the site in Safari, then **Share → Add to Home Screen**. Launching from the home screen runs it full screen.
 * Use **Guided Access** (Settings → Accessibility) to lock the phone to the app. Set Auto-Lock to Never.
 * YouTube may show **ads** before a song. Signing in to YouTube Premium in Safari on the kiosk phone usually removes them.
