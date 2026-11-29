@@ -11,7 +11,16 @@ button{font-family:PS;font-size:16px;background:#8dff5a;color:#071004;border:0;p
 button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #2b5a17}
 .dim{color:#4d8a32}.blink{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
 a{color:#8dff5a}
-</style></head><body>
+/* COLOUR mode (Game Boy Advance palette): ?theme=colour from the booth QR, or this device's saved choice */
+html.colour,html.colour body{background-color:#0d1440;color:#3ef0e0}
+html.colour body{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+html.colour h1{background:linear-gradient(90deg,#3ef0e0,#ffe23d 30%,#ff8c1a 55%,#ff4fa3 80%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(3px 3px 0 #0a0f33)}
+html.colour .box{border-color:#ff4fa3;box-shadow:6px 6px 0 #0a0f33;background:#141d55}
+html.colour .box>div[style*="40px"]{color:#ffe23d}
+html.colour button{background:#ffe23d;color:#0a0f33;box-shadow:4px 4px 0 #ff4fa3}
+html.colour .dim{color:#ff9fd0} html.colour a{color:#7fd4ff}
+</style>
+<script>try{var q=new URLSearchParams(location.search).get("theme");if(q==="colour"||(q!=="green"&&localStorage.getItem("ppk.theme")==="colour"))document.documentElement.classList.add("colour")}catch(e){}</script></head><body>
 <h1>PAYPHONEAOKE</h1>
 <div class="box" id="a"><div>ONE SONG</div><div style="font-family:PS;font-size:40px;margin:14px 0">£1.00</div>
 <div class="dim">TEST MODE · NO MONEY WILL BE TAKEN</div>

@@ -79,6 +79,9 @@ python3 animation/render_booth.py --audio audio/payphoneoke-suno.mp3 --start 0 -
   The choice is saved per song. To set the default for every song, change `LYRICS_MODE_DEFAULT` in `config.js`. To always use the video for one song, add `lyrics: "video"` to it in `songs.js`.
 * **If LRCLIB has no synced lyrics** for a song, the app shows "NO LYRICS FOUND" and falls back to the karaoke video.
 
+### COLOUR button
+**COLOUR** (splash, song list and play bar) switches from the green LCD look to a Game Boy Advance-style palette (teal, turquoise, yellow, orange and pink on navy). **GREEN** switches back. The choice is remembered on the device (localStorage `ppk.theme`) and also colours the password gate on that device. When colour is on, the test QR adds `?theme=colour`, so the pay page on the customer's phone matches. The booth cartoon video stays green.
+
 ### Lyric timing buttons (everyone)
 While our lyrics are on screen, the bottom-right box has **−0.5s (EARLIER)** and **+0.5s (LATER)**. They move the lyrics half a second earlier or later, show the current shift (e.g. `LYRICS −1.0s`), and are remembered per song in localStorage, so the next visit on that device starts with the same timing. They share storage with the calibration offsets below.
 
