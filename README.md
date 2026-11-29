@@ -26,7 +26,7 @@ Keyboard / USB keypad: `0-9` dial, `#` or Enter calls, `*` or Backspace clears, 
 | `config.js` | Settings: payment link, test mode, YouTube key, KaraFun link, timings. **Public, so don't put secrets here.** |
 | `songs.js` | The song book (numbers, YouTube IDs, local songs, optional `offset` / `lrclib` / `lyrics`). Public. |
 | `pay.html` | Simulated £1 checkout page (what the QR code opens for now). |
-| `media/songs/` | Self-built songs: audio + `.lrc` synced lyrics. Includes an original demo, *Reverse the Charges*. |
+| `media/songs/` | Self-built songs: audio + `.lrc` synced lyrics. Includes the PAYPHONEAOKE theme tune (song 00, Richard's Suno track; its word-timed lyrics are baked into the password-protected page, not stored here) and an original demo, *Reverse the Charges*. |
 | `demo/payphoneoke-demo.mp4` | 50 s screen-recorded walkthrough (▶ DEMO button). |
 | `demo/payphoneoke-booth-v7.mp4` | 32 s original 8-bit booth cartoon v7 (▶ HOW IT WORKS button and the muted idle loop), set to the first 32 s of Richard's Suno song *Payphoneaoke*. |
 | `demo/payphoneoke-booth.mp4` | v1 of the cartoon (kept, unused). |
@@ -79,9 +79,12 @@ python3 animation/render_booth.py --audio audio/payphoneoke-suno.mp3 --start 0 -
   The choice is saved per song. To set the default for every song, change `LYRICS_MODE_DEFAULT` in `config.js`. To always use the video for one song, add `lyrics: "video"` to it in `songs.js`.
 * **If LRCLIB has no synced lyrics** for a song, the app shows "NO LYRICS FOUND" and falls back to the karaoke video.
 
+### Lyric timing buttons (everyone)
+While our lyrics are on screen, the bottom-right box has **−0.5s (EARLIER)** and **+0.5s (LATER)**. They move the lyrics half a second earlier or later, show the current shift (e.g. `LYRICS −1.0s`), and are remembered per song in localStorage, so the next visit on that device starts with the same timing. They share storage with the calibration offsets below.
+
 ### Calibrating timing (testing mode)
 Karaoke videos have different intros from the original recordings, so each video needs an offset.
-`TESTING_MODE: true` in `config.js` (or `?test=1` in the URL) shows a calibration bar on the play screen:
+`TESTING_MODE: true` in `config.js` (now off by default) or `?test=1` in the URL shows a fine calibration bar on the play screen:
 
 1. Play the song. When the **first sung line** should start, press **TAP ON FIRST LINE**. You can also press `#` or Space.
 2. Fine-tune with **−1s / −.1 / +.1 / +1s**. On the keypad, `7` and `9` move by 1 second, and `4` and `6` move by 0.1 seconds.

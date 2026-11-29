@@ -45,10 +45,11 @@ window.PAYPHONEAOKE_CONFIG = {
      Songs with no synced lyrics on LRCLIB fall back to "video" automatically. */
   LYRICS_MODE_DEFAULT: "own-off",
 
-  /* Testing mode shows the timing-calibration bar on the play screen
-     (TAP ON FIRST LINE, ±0.1s / ±1s, export/import). Set false for launch.
-     You can also add ?test=1 to the URL. */
-  TESTING_MODE: true,
+  /* Testing mode shows the fine timing-calibration bar on the play screen
+     (TAP ON FIRST LINE, ±0.1s / ±1s, export/import). Off since the singer-facing
+     −0.5s / +0.5s lyric buttons (always shown, remembered per song) replaced it day to day.
+     Add ?test=1 to the URL to get the calibration bar back. */
+  TESTING_MODE: false,
 
   ATTRACT_AFTER_SECONDS: 40,   // idle on splash -> loop the demo video
   CALL_ENDED_SECONDS: 8,       // how long "CALL ENDED" shows
