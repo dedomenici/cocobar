@@ -36,6 +36,20 @@ window.PAYPHONEOKE_CONFIG = {
      Shown as a hand-off option. Leave "" to hide. See README for licensing. */
   KARAFUN_REMOTE_URL: "",
 
+  /* Lyrics display for YouTube songs:
+     "own-off"   = our green LCD lyrics (from lrclib.net), video hidden   <- default
+     "own-dim"   = our lyrics over a dimmed video
+     "own-small" = our lyrics + small video in the corner
+     "video"     = the karaoke video's own burned-in lyrics
+     Per song: add  lyrics: "video"  to a song in songs.js, or use the button on the play screen.
+     Songs with no synced lyrics on LRCLIB fall back to "video" automatically. */
+  LYRICS_MODE_DEFAULT: "own-off",
+
+  /* Testing mode shows the timing-calibration bar on the play screen
+     (TAP ON FIRST LINE, ±0.1s / ±1s, export/import). Set false for launch.
+     You can also add ?test=1 to the URL. */
+  TESTING_MODE: true,
+
   ATTRACT_AFTER_SECONDS: 40,   // idle on splash -> loop the demo video
   CALL_ENDED_SECONDS: 8,       // how long "CALL ENDED" shows
   MAX_SONG_SECONDS: 0,         // 0 = no limit, else hang up automatically

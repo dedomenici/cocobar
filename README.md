@@ -24,7 +24,7 @@ Keyboard / USB keypad: `0-9` dial, `#` or Enter calls, `*` or Backspace clears, 
 |---|---|
 | `index.html` | The app. **Encrypted** (StatiCrypt: AES-256 with a PBKDF2-SHA256 key from the password). |
 | `config.js` | Settings: payment link, test mode, YouTube key, KaraFun link, timings. **Public, so don't put secrets here.** |
-| `songs.js` | The song book (numbers, YouTube IDs, local songs). Public. |
+| `songs.js` | The song book (numbers, YouTube IDs, local songs, optional `offset` / `lrclib` / `lyrics`). Public. |
 | `pay.html` | Simulated £1 checkout page (what the QR code opens for now). |
 | `media/songs/` | Self-built songs: audio + `.lrc` synced lyrics. Includes an original demo, *Reverse the Charges*. |
 | `demo/payphoneoke-demo.mp4` | 50 s walkthrough (used by the DEMO button and the attract loop). |
@@ -48,6 +48,26 @@ The unencrypted source lives outside this repo, so the code isn't readable here.
 * KaraFun **Business** has a REST API for booking/session management for venues, plus its own guest remote control. Neither lets another site play KaraFun tracks.
 * Most importantly, KaraFun's terms say **a Premium (personal) subscription is for private use only**. Public or paid events need **KaraFun Pro** or **Business**, plus **PRS for Music + PPL** licences in the UK.
 * So the app doesn't log in to KaraFun or scrape it. The only built-in option is to show the official KaraFun remote link next to a KaraFun session running on another device.
+
+## Own lyrics (green LCD) for YouTube songs
+
+* **Default mode for YouTube songs:** the app fetches **time-synced lyrics from [LRCLIB](https://lrclib.net)** while it runs, and shows them in our green LCD lyrics panel.
+  The current line is highlighted with a sweep, the next line is dimmed, and the text scrolls smoothly, driven by the YouTube player's clock at about 60 fps. The video is hidden.
+  No lyrics are stored in this repo. They're cached only in the kiosk browser's localStorage.
+* **The button on the play screen (or keypad `0`) switches between:** OURS (video hidden) → OURS + DIM VIDEO → OURS + SMALL VIDEO → KARAOKE VIDEO (the video's own burned-in lyrics).
+  The choice is saved per song. To set the default for every song, change `LYRICS_MODE_DEFAULT` in `config.js`. To always use the video for one song, add `lyrics: "video"` to it in `songs.js`.
+* **If LRCLIB has no synced lyrics** for a song, the app shows "NO LYRICS FOUND" and falls back to the karaoke video.
+
+### Calibrating timing (testing mode)
+Karaoke videos have different intros from the original recordings, so each video needs an offset.
+`TESTING_MODE: true` in `config.js` (or `?test=1` in the URL) shows a calibration bar on the play screen:
+
+1. Play the song. When the **first sung line** should start, press **TAP ON FIRST LINE**. You can also press `#` or Space.
+2. Fine-tune with **−1s / −.1 / +.1 / +1s**. On the keypad, `7` and `9` move by 1 second, and `4` and `6` move by 0.1 seconds.
+   The current offset is shown on screen. It's saved straight away for that video, in localStorage.
+3. **EXPORT/IMPORT** shows all offsets as JSON. You can copy it, download it, or paste in JSON from another device to import it.
+   To make an offset permanent for every device, add `offset: <seconds>, lrclib: <id>` to that song in `songs.js`.
+   An offset saved on the device itself still overrides the one in `songs.js`.
 
 ## Turning on real £1 payments (Stripe)
 

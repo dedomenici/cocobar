@@ -1,5 +1,7 @@
 /* PAYPHONEOKE song book. Dial the 2-digit number on the keypad.
    source "youtube": ref = YouTube video id (must allow embedding).
+   Optional for youtube songs: offset: <seconds> (lyric timing, from the calibration
+   export), lrclib: <LRCLIB record id>, lyrics: "video" (use the burned-in lyrics).
    source "local":   audio file + LRC synced lyrics file (self-built player).
    All YouTube ids below were checked on 29 Nov 2026 by actually starting them in the YouTube IFrame player
    (embedding rules can change; a song that refuses to play refunds the credit). */
