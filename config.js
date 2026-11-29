@@ -53,5 +53,7 @@ window.PAYPHONEOKE_CONFIG = {
   ATTRACT_AFTER_SECONDS: 40,   // idle on splash -> loop the demo video
   CALL_ENDED_SECONDS: 8,       // how long "CALL ENDED" shows
   MAX_SONG_SECONDS: 0,         // 0 = no limit, else hang up automatically
-  DEMO_VIDEO: "demo/payphoneoke-demo.mp4"
+  DEMO_VIDEO: "demo/payphoneoke-demo.mp4",      // ▶ DEMO: screen-recorded walkthrough
+  HOWTO_VIDEO: "demo/payphoneoke-booth.mp4",    // ▶ HOW IT WORKS: 8-bit booth cartoon
+  ATTRACT_VIDEO: "demo/payphoneoke-booth.mp4"   // muted idle loop on the splash
 };
