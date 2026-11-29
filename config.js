@@ -56,5 +56,9 @@ window.PAYPHONEAOKE_CONFIG = {
   MAX_SONG_SECONDS: 0,         // 0 = no limit, else hang up automatically
   DEMO_VIDEO: "demo/payphoneoke-demo.mp4",      // ▶ DEMO: screen-recorded walkthrough
   HOWTO_VIDEO: "demo/payphoneoke-booth-v7.mp4",    // ▶ HOW IT WORKS: 8-bit booth cartoon
-  ATTRACT_VIDEO: "demo/payphoneoke-booth-v7.mp4"   // muted idle loop on the splash
+  ATTRACT_VIDEO: "demo/payphoneoke-booth-v7.mp4",  // muted idle loop on the splash
+  /* COLOUR mode (Game Boy Advance palette) plays these instead; leave "" to use the green ones */
+  DEMO_VIDEO_COLOUR: "demo/payphoneoke-demo-colour.mp4",
+  HOWTO_VIDEO_COLOUR: "demo/payphoneoke-booth-v7-colour.mp4",
+  ATTRACT_VIDEO_COLOUR: "demo/payphoneoke-booth-v7-colour.mp4"
 };

@@ -64,6 +64,7 @@ Shots (v7: classic red K6-style box with tall portrait window panes, no bus stop
 To re-render with the song (or a different excerpt):
 ```
 python3 animation/render_booth.py --audio audio/payphoneoke-suno.mp3 --start 0 --length 32 --lrc audio/payphoneoke-suno.lrc --sfx-gain 0.3 --out public/demo/payphoneoke-booth-v7.mp4
+python3 animation/render_booth.py --audio audio/payphoneoke-suno.mp3 --start 0 --length 32 --lrc audio/payphoneoke-suno.lrc --sfx-gain 0.3 --colour --out public/demo/payphoneoke-booth-v7-colour.mp4   # colour version
 ./publish.sh   # then commit + push the cocobar repo
 ```
 * The video's length becomes the length of the audio, or of the `--start`/`--length` excerpt. Shots 1–3 and the title stay the same; the disco shot stretches or shrinks to fit. If the clip is very short, the screen shot shrinks too.
@@ -80,7 +81,7 @@ python3 animation/render_booth.py --audio audio/payphoneoke-suno.mp3 --start 0 -
 * **If LRCLIB has no synced lyrics** for a song, the app shows "NO LYRICS FOUND" and falls back to the karaoke video.
 
 ### COLOUR button
-**COLOUR** (splash, song list and play bar) switches from the green LCD look to a Game Boy Advance-style palette (teal, turquoise, yellow, orange and pink on navy). **GREEN** switches back. The choice is remembered on the device (localStorage `ppk.theme`) and also colours the password gate on that device. When colour is on, the test QR adds `?theme=colour`, so the pay page on the customer's phone matches. The booth cartoon video stays green.
+**COLOUR** (splash, song list and play bar) switches from the green LCD look to a Game Boy Advance-style palette (teal, turquoise, yellow, orange and pink on navy). **GREEN** switches back. The choice is remembered on the device (localStorage `ppk.theme`) and also colours the password gate on that device. When colour is on, the test QR adds `?theme=colour`, so the pay page on the customer's phone matches. In colour mode, **▶ HOW IT WORKS**, the idle loop and **▶ DEMO** play colour versions of the videos (`demo/payphoneoke-booth-v7-colour.mp4`, `demo/payphoneoke-demo-colour.mp4`, set by the `*_VIDEO_COLOUR` entries in `config.js`). Green mode plays the green ones. The colour cartoon is rendered by the same script with `--colour`, which gives each object its own ramp: red Routemasters and K6 box, pink and yellow gowns, a navy/teal/pink/orange sunset and yellow lyrics.
 
 ### Lyric timing buttons (everyone)
 While our lyrics are on screen, the bottom-right box has **−0.5s (EARLIER)** and **+0.5s (LATER)**. They move the lyrics half a second earlier or later, show the current shift (e.g. `LYRICS −1.0s`), and are remembered per song in localStorage, so the next visit on that device starts with the same timing. They share storage with the calibration offsets below.
