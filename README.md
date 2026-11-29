@@ -70,5 +70,6 @@ But `config.js`, `songs.js`, the media and the demo video are public, and anyone
 ## Kiosk tips (iPhone 13 Pro)
 * Open the site in Safari, then **Share → Add to Home Screen**. Launching from the home screen runs it full screen.
 * Use **Guided Access** (Settings → Accessibility) to lock the phone to the app. Set Auto-Lock to Never.
+* YouTube may show **ads** before a song. Signing in to YouTube Premium in Safari on the kiosk phone usually removes them.
 * iOS sometimes blocks autoplay with sound. If a song doesn't start by itself, the app shows **TAP TO START SINGING**.
 * Public performance in London needs **PRS for Music + PPL** licences (TheMusicLicence). Charging for YouTube playback is also outside YouTube's standard terms, so for the paid launch plan on a licensed catalogue (e.g. KaraFun Pro/Business) or your own songs.
