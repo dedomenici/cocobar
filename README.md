@@ -84,6 +84,7 @@ python3 animation/render_booth.py --audio audio/payphoneoke-suno.mp3 --start 0 -
 
 ### Lyric timing buttons (everyone)
 While our lyrics are on screen, the bottom-right box has **−0.5s (EARLIER)** and **+0.5s (LATER)**. They move the lyrics half a second earlier or later, show the current shift (e.g. `LYRICS −1.0s`), and are remembered per song in localStorage, so the next visit on that device starts with the same timing. They share storage with the calibration offsets below.
+**TAP ON FIRST LYRIC** (same box, always shown; keypad **#** or the space bar does the same): tap it the moment the first line is sung and the lyrics snap to that timing. It's saved for that song in the same store, so the LYRICS ±Xs readout updates and later plays start with that timing. You can still fine-tune it with −0.5s / +0.5s.
 
 ### Calibrating timing (testing mode)
 Karaoke videos have different intros from the original recordings, so each video needs an offset.
@@ -122,5 +123,5 @@ But `config.js`, `songs.js`, the media and the demo video are public, and anyone
 * Open the site in Safari, then **Share → Add to Home Screen**. Launching from the home screen runs it full screen.
 * Use **Guided Access** (Settings → Accessibility) to lock the phone to the app. Set Auto-Lock to Never.
 * YouTube may show **ads** before a song. Signing in to YouTube Premium in Safari on the kiosk phone usually removes them.
-* iOS sometimes blocks autoplay with sound. If a song doesn't start by itself, the app shows **TAP TO START SINGING**.
+* iOS sometimes blocks autoplay with sound. If a song doesn't start by itself (or gets paused, e.g. by a call or notification), the app shows a big flashing **TAP TO START SINGING** button in the middle of the screen.
 * Public performance in London needs **PRS for Music + PPL** licences (TheMusicLicence). Charging for YouTube playback is also outside YouTube's standard terms, so for the paid launch plan on a licensed catalogue (e.g. KaraFun Pro/Business) or your own songs.
