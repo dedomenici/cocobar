@@ -1,0 +1,23 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Payphoneoke · Insert £1</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:VT;src:url(fonts/VT323-Regular.ttf)}@font-face{font-family:PS;src:url(fonts/PressStart2P-Regular.ttf)}
+html,body{margin:0;min-height:100%;background:#071004;color:#8dff5a;font-family:VT,monospace;font-size:22px;text-align:center}
+body{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);padding:24px;box-sizing:border-box}
+h1{font-family:PS;font-size:20px;text-shadow:0 0 8px #5f3;line-height:1.4;margin:20px 0}
+.box{border:4px solid #8dff5a;padding:16px;margin:16px auto;max-width:420px;box-shadow:0 0 12px #3a2 inset}
+button{font-family:PS;font-size:16px;background:#8dff5a;color:#071004;border:0;padding:18px 22px;margin-top:12px;cursor:pointer;box-shadow:4px 4px 0 #2b5a17}
+button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #2b5a17}
+.dim{color:#4d8a32}.blink{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+a{color:#8dff5a}
+</style></head><body>
+<h1>PAYPHONEOKE</h1>
+<div class="box" id="a"><div>ONE SONG</div><div style="font-family:PS;font-size:40px;margin:14px 0">£1.00</div>
+<div class="dim">TEST MODE · NO MONEY WILL BE TAKEN</div>
+<button onclick="document.getElementById('a').hidden=true;document.getElementById('b').hidden=false">PAY £1</button></div>
+<div class="box" id="b" hidden><div style="font-family:PS;font-size:16px;line-height:1.6">PAYMENT<br>SIMULATED</div>
+<p>THANK YOU, CALLER.</p><p class="blink">NOW PICK UP THE RECEIVER<br>AND DIAL YOUR SONG</p>
+<p class="dim">(In the real version, a Stripe Payment Link takes your £1 here and the payphone gets the credit automatically.)</p></div>
+<p class="dim" style="font-size:16px">Vibecoded by <a href="https://dedomenici.com">DeDomenici</a></p>
+</body></html>
