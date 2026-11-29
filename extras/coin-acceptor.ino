@@ -1,5 +1,5 @@
 /*
-  PAYPHONEOKE — coin acceptor -> "keyboard key" bridge. Untested sketch.
+  PAYPHONEAOKE — coin acceptor -> "keyboard key" bridge. Untested sketch.
   Board: Arduino Leonardo / Pro Micro (ATmega32U4, can act as a USB keyboard).
   Coin acceptor: CH-926 style multi-coin acceptor, programmed so a £1 coin = 1 pulse
   (12V supply for the acceptor; its COIN signal line to pin 2 via the board's pull-up).

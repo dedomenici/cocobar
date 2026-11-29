@@ -1,12 +1,12 @@
-/* PAYPHONEOKE song book. Dial the 2-digit number on the keypad.
+/* PAYPHONEAOKE song book. Dial the 2-digit number on the keypad.
    source "youtube": ref = YouTube video id (must allow embedding).
    Optional for youtube songs: offset: <seconds> (lyric timing, from the calibration
    export), lrclib: <LRCLIB record id>, lyrics: "video" (use the burned-in lyrics).
    source "local":   audio file + LRC synced lyrics file (self-built player).
    All YouTube ids below were checked on 29 Nov 2026 by actually starting them in the YouTube IFrame player
    (embedding rules can change; a song that refuses to play refunds the credit). */
-window.PAYPHONEOKE_SONGS = [
-  { no: "00", title: "Reverse the Charges", artist: "Payphoneoke House Band", source: "local",
+window.PAYPHONEAOKE_SONGS = [
+  { no: "00", title: "Reverse the Charges", artist: "Payphoneaoke House Band", source: "local",
     audio: "media/songs/reverse-the-charges.mp3", lrc: "media/songs/reverse-the-charges.lrc" },
   { no: "01", title: "Payphone", artist: "Maroon 5", source: "youtube", ref: "hG7T1wEWqsU", channel: "MrEntertainerKaraoke" },
   { no: "02", title: "Call Me Maybe", artist: "Carly Rae Jepsen", source: "youtube", ref: "6mBBTno38Z4", channel: "MrEntertainerKaraoke" },

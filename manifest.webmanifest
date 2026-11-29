@@ -1,6 +1,6 @@
 {
-  "name": "Payphoneoke",
-  "short_name": "Payphoneoke",
+  "name": "Payphoneaoke",
+  "short_name": "Payphoneaoke",
   "description": "Karaoke in a BT payphone. £1 = 1 song.",
   "start_url": "./",
   "scope": "./",

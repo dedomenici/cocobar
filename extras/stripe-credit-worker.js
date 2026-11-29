@@ -1,5 +1,5 @@
 /**
- * PAYPHONEOKE — optional Stripe -> kiosk credit relay (Cloudflare Worker sketch).
+ * PAYPHONEAOKE — optional Stripe -> kiosk credit relay (Cloudflare Worker sketch).
  * NOT deployed. Untested template. ~30 lines of glue so a real £1 Stripe Payment
  * Link adds a credit on the payphone screen.
  *
@@ -40,7 +40,7 @@ export default {
       if (n) await env.CREDITS.put("k:" + kiosk, "0");
       return new Response(JSON.stringify({ credits: n }), { headers: cors });
     }
-    return new Response("Payphoneoke relay", { headers: cors });
+    return new Response("Payphoneaoke relay", { headers: cors });
   }
 };
 async function verifyStripe(payload, header, secret) {

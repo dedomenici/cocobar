@@ -1,4 +1,4 @@
-# PAYPHONEOKE ☎️🎤
+# PAYPHONEAOKE ☎️🎤
 
 A karaoke app for a 3D-printed BT payphone. **£1 = 1 song.** It's designed for an iPhone 13 Pro mounted sideways
 (844 × 390 CSS px) inside the payphone, next to an iKarao Shell S2 speaker, with the receivers used as mics.
@@ -28,7 +28,7 @@ Keyboard / USB keypad: `0-9` dial, `#` or Enter calls, `*` or Backspace clears, 
 | `pay.html` | Simulated £1 checkout page (what the QR code opens for now). |
 | `media/songs/` | Self-built songs: audio + `.lrc` synced lyrics. Includes an original demo, *Reverse the Charges*. |
 | `demo/payphoneoke-demo.mp4` | 50 s screen-recorded walkthrough (▶ DEMO button). |
-| `demo/payphoneoke-booth-v4.mp4` | 32 s original 8-bit booth cartoon v4 (▶ HOW IT WORKS button and the muted idle loop), set to the first 32 s of Richard's Suno song *Payphoneoke*. |
+| `demo/payphoneoke-booth-v5.mp4` | 32 s original 8-bit booth cartoon v5 (▶ HOW IT WORKS button and the muted idle loop), set to the first 32 s of Richard's Suno song *Payphoneaoke*. |
 | `demo/payphoneoke-booth.mp4` | v1 of the cartoon (kept, unused). |
 | `manifest.webmanifest`, `icons/` | Home-screen web app (full screen, landscape, green payphone icon). |
 | `extras/stripe-credit-worker.js` | Sketch of a tiny Cloudflare Worker that turns Stripe payments into kiosk credits. Not deployed. |
@@ -54,16 +54,16 @@ The unencrypted source lives outside this repo, so the code isn't readable here.
 
 ## The booth cartoon (and swapping in the real song)
 
-`demo/payphoneoke-booth-v4.mp4` is rendered entirely in code by `animation/render_booth.py`. That script is in the private source folder on the build box, not in this repo.
+`demo/payphoneoke-booth-v5.mp4` is rendered entirely in code by `animation/render_booth.py`. That script is in the private source folder on the build box, not in this repo.
 The pixel art is original, at 168×78 px scaled ×10 with 4 shades of green.
-v4 uses the first 32 s of Richard's Suno song (vocal enters at 0:11.3), with the FM-flavoured dial tone, coin and touch-tone effects mixed quietly underneath (`--sfx-gain 0.3`). Without `--audio`, the script falls back to its own Mega Drive-style FM placeholder music.
+v5 uses the first 32 s of Richard's Suno song (vocal enters at 0:11.3), with the FM-flavoured dial tone, coin and touch-tone effects mixed quietly underneath (`--sfx-gain 0.3`). Without `--audio`, the script falls back to its own Mega Drive-style FM placeholder music.
 
-Shots: (1) London skyline at sunset (Big Ben, the London Eye, the Gherkin, the BT Tower). The sun sinks, stars come out, and two women step into the box, which has a PAYPHONEOKE sign where TELEPHONE sits on a K6 (4 s) · (2) payphone close-up: receiver, coin, CREDIT 1, dial 07 (7.1 s) ·
-(3) phone-screen close-up with the first chorus line as it's sung (4 s) · (4) disco finale: lit sign, mirror ball inside the box, beams across the street, both women singing, a crowd of 25 around and in front of the box, and the rest of the chorus as a karaoke caption timed to the vocal (**fills the remaining time**) · (5) title card (4 s).
+Shots (v5): (1) London at sunset (Big Ben, the London Eye, the Gherkin, the BT Tower). Routemasters drive back and forth, pigeons peck on the pavement, a Routemaster pulls in at the bus stop behind the PAYPHONEAOKE box and one princess jumps off while the other waits on the right checking her watch; they step in from opposite sides (5 s) · (2) coin shot: one lifts the receiver, the other inserts the coin; the display reads INSERT £1 → CREDIT 1 → SELECT SONG (3.2 s) ·
+(3) close-up: a finger taps PAYPHONEAOKE on the touch screen (1.7 s) · back to the phone: READY? → SING! (1.2 s) · (4) lyric screen, "SINGING: PAYPHONEAOKE", big two-row lines from 0:11.3 (7.3 s) · (5) external dancing from "Dial up a tune" (0:18.4): mirror ball inside the box, beams and notes out of the windows, the crowd, the bus passengers and the pigeons all dance, with the chorus as a caption (**fills the remaining time**) · (6) title card with beams and notes (4 s).
 
 To re-render with the song (or a different excerpt):
 ```
-python3 animation/render_booth.py --audio audio/payphoneoke-suno.mp3 --start 0 --length 32 --lrc audio/payphoneoke-suno.lrc --sfx-gain 0.3 --out public/demo/payphoneoke-booth-v4.mp4
+python3 animation/render_booth.py --audio audio/payphoneoke-suno.mp3 --start 0 --length 32 --lrc audio/payphoneoke-suno.lrc --sfx-gain 0.3 --out public/demo/payphoneoke-booth-v5.mp4
 ./publish.sh   # then commit + push the cocobar repo
 ```
 * The video's length becomes the length of the audio, or of the `--start`/`--length` excerpt. Shots 1–3 and the title stay the same; the disco shot stretches or shrinks to fit. If the clip is very short, the screen shot shrinks too.
@@ -92,7 +92,7 @@ Karaoke videos have different intros from the original recordings, so each video
 
 ## Turning on real £1 payments (Stripe)
 
-1. In the Stripe dashboard, go to **Payment Links → New**. Create a product called "Payphoneoke song", priced at £1.00 GBP, one-time, with quantity fixed at 1.
+1. In the Stripe dashboard, go to **Payment Links → New**. Create a product called "Payphoneaoke song", priced at £1.00 GBP, one-time, with quantity fixed at 1.
    Optionally set the confirmation page to show a message such as "Pick up the receiver and dial your song".
 2. Copy the link (`https://buy.stripe.com/...`) into `config.js` → `PAYMENT_URL`, set `SIMULATE_PAYMENT: false`, then commit and push.
    The QR code now takes real money. The app adds `client_reference_id=<KIOSK_ID>-<nonce>` to the link automatically.
@@ -109,7 +109,7 @@ But `config.js`, `songs.js`, the media and the demo video are public, and anyone
 "Remember this payphone" keeps the kiosk unlocked for a year.
 
 ## Kiosk tips (iPhone 13 Pro)
-* **Full screen, landscape:** open the site in Safari, tap **Share → Add to Home Screen**, then launch **Payphoneoke** from its home-screen icon.
+* **Full screen, landscape:** open the site in Safari, tap **Share → Add to Home Screen**, then launch **Payphoneaoke** from its home-screen icon.
   It runs with no Safari bars (iOS treats the manifest's `fullscreen` as `standalone`). The status bar stays hidden in landscape.
   The home-screen app has its **own storage**, so enter the password once more there and tick **REMEMBER THIS PAYPHONE**. Calibration offsets also need importing there.
 * Switch **Portrait Orientation Lock off** in Control Centre, otherwise the iPhone can't turn sideways. If the phone is held upright, the app shows a ROTATE PHONE screen.

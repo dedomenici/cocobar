@@ -1,6 +1,6 @@
-/* PAYPHONEOKE — settings. This file is NOT encrypted (it's public on GitHub),
+/* PAYPHONEAOKE — settings. This file is NOT encrypted (it's public on GitHub),
    so never put secrets here. Edit, commit, push: the app picks it up on reload. */
-window.PAYPHONEOKE_CONFIG = {
+window.PAYPHONEAOKE_CONFIG = {
   PRICE_LABEL: "£1",
 
   /* What the big QR code on the splash screen opens.
@@ -54,6 +54,6 @@ window.PAYPHONEOKE_CONFIG = {
   CALL_ENDED_SECONDS: 8,       // how long "CALL ENDED" shows
   MAX_SONG_SECONDS: 0,         // 0 = no limit, else hang up automatically
   DEMO_VIDEO: "demo/payphoneoke-demo.mp4",      // ▶ DEMO: screen-recorded walkthrough
-  HOWTO_VIDEO: "demo/payphoneoke-booth-v4.mp4",    // ▶ HOW IT WORKS: 8-bit booth cartoon
-  ATTRACT_VIDEO: "demo/payphoneoke-booth-v4.mp4"   // muted idle loop on the splash
+  HOWTO_VIDEO: "demo/payphoneoke-booth-v5.mp4",    // ▶ HOW IT WORKS: 8-bit booth cartoon
+  ATTRACT_VIDEO: "demo/payphoneoke-booth-v5.mp4"   // muted idle loop on the splash
 };
