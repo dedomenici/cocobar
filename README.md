@@ -28,7 +28,7 @@ Keyboard / USB keypad: `0-9` dial, `#` or Enter calls, `*` or Backspace clears, 
 | `pay.html` | Simulated £1 checkout page (what the QR code opens for now). |
 | `media/songs/` | Self-built songs: audio + `.lrc` synced lyrics. Includes an original demo, *Reverse the Charges*. |
 | `demo/payphoneoke-demo.mp4` | 50 s screen-recorded walkthrough (▶ DEMO button). |
-| `demo/payphoneoke-booth-v3.mp4` | 36 s original 8-bit booth cartoon v3 (▶ HOW IT WORKS button and the muted idle loop). Placeholder FM music. |
+| `demo/payphoneoke-booth-v4.mp4` | 32 s original 8-bit booth cartoon v4 (▶ HOW IT WORKS button and the muted idle loop), set to the first 32 s of Richard's Suno song *Payphoneoke*. |
 | `demo/payphoneoke-booth.mp4` | v1 of the cartoon (kept, unused). |
 | `manifest.webmanifest`, `icons/` | Home-screen web app (full screen, landscape, green payphone icon). |
 | `extras/stripe-credit-worker.js` | Sketch of a tiny Cloudflare Worker that turns Stripe payments into kiosk credits. Not deployed. |
@@ -54,20 +54,20 @@ The unencrypted source lives outside this repo, so the code isn't readable here.
 
 ## The booth cartoon (and swapping in the real song)
 
-`demo/payphoneoke-booth-v3.mp4` is rendered entirely in code by `animation/render_booth.py`. That script is in the private source folder on the build box, not in this repo.
+`demo/payphoneoke-booth-v4.mp4` is rendered entirely in code by `animation/render_booth.py`. That script is in the private source folder on the build box, not in this repo.
 The pixel art is original, at 168×78 px scaled ×10 with 4 shades of green.
-The current music is a **placeholder**: original Mega Drive-style FM synthesis (2-op/4-op sine FM bass and leads, PSG-style noise hats), with FM-flavoured dial tone, coin and touch-tone sound effects.
+v4 uses the first 32 s of Richard's Suno song (vocal enters at 0:11.3), with the FM-flavoured dial tone, coin and touch-tone effects mixed quietly underneath (`--sfx-gain 0.3`). Without `--audio`, the script falls back to its own Mega Drive-style FM placeholder music.
 
-Shots: (1) London skyline at sunset (Big Ben, the London Eye, the Gherkin, the Cheesegrater). The sun sinks, the sky darkens, stars come out, and two women step into the box (4 s) · (2) payphone close-up: receiver, coin, CREDIT 1, dial 07 (8 s) ·
-(3) short phone-screen close-up with green lyrics (3.5 s) · (4) disco finale: mirror ball hanging inside the box, beams out of the windows across the street, both women dancing inside, and a crowd of 22 gathering and jumping (**fills the remaining time**) · (5) title card (4 s).
+Shots: (1) London skyline at sunset (Big Ben, the London Eye, the Gherkin, the BT Tower). The sun sinks, stars come out, and two women step into the box, which has a PAYPHONEOKE sign where TELEPHONE sits on a K6 (4 s) · (2) payphone close-up: receiver, coin, CREDIT 1, dial 07 (7.1 s) ·
+(3) phone-screen close-up with the first chorus line as it's sung (4 s) · (4) disco finale: lit sign, mirror ball inside the box, beams across the street, both women singing, a crowd of 25 around and in front of the box, and the rest of the chorus as a karaoke caption timed to the vocal (**fills the remaining time**) · (5) title card (4 s).
 
-To swap in the Suno track:
+To re-render with the song (or a different excerpt):
 ```
-python3 animation/render_booth.py --audio Payphoneoke.mp3 [--start 32 --length 40] [--lrc Payphoneoke.lrc] [--sfx-gain 0.5] --out public/demo/payphoneoke-booth-v3.mp4
+python3 animation/render_booth.py --audio audio/payphoneoke-suno.mp3 --start 0 --length 32 --lrc audio/payphoneoke-suno.lrc --sfx-gain 0.3 --out public/demo/payphoneoke-booth-v4.mp4
 ./publish.sh   # then commit + push the cocobar repo
 ```
 * The video's length becomes the length of the audio, or of the `--start`/`--length` excerpt. Shots 1–3 and the title stay the same; the disco shot stretches or shrinks to fit. If the clip is very short, the screen shot shrinks too.
-* `--lrc` (optional): an LRC file timed to the song. The phone-screen shot then shows the song's real lines at the right moments. Without it, it shows the chorus.
+* `--lrc` (optional): an LRC file timed to the song. The phone-screen shot and the disco caption then show the song's real lines at the right moments. Without it, the screen shows a placeholder chorus and there's no caption.
 * `--sfx-gain` sets the level of the dial tone, coin and touch-tone sounds over the song (0 = none).
 
 ## Own lyrics (green LCD) for YouTube songs
